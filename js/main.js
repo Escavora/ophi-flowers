@@ -32,7 +32,7 @@ function start() {
     $('cell').value = state.cell;                  // browsers may restore a stale slider value on reload
     state.butterfly = new Butterfly();
     renderer.init(state.butterfly);
-    initGallery(renderer);                         // builds and uploads the first bouquet, then wires the slider
+    initGallery(renderer);                         // builds and uploads the first bouquet, then wires swipe and dots
     initControls();
   } catch (err) {
     console.error(err);
