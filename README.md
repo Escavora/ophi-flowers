@@ -2,13 +2,22 @@
 
 # Buket Bunga
 
-Buket bunga interaktif yang seluruhnya dihitung dari rumus. Tidak ada model 3D, tekstur, atau library: lily, mawar, kertas pembungkus, dan seekor kupu-kupu dibangkitkan sebagai awan titik, lalu digambar dengan WebGL2 sebagai mosaik piksel.
+Buket bunga interaktif yang seluruhnya dihitung dari rumus. Tidak ada model 3D, tekstur, atau library: bunga, kertas pembungkus, dan seekor kupu-kupu dibangkitkan sebagai awan titik, lalu digambar dengan WebGL2 sebagai mosaik piksel.
 
 </div>
 
 ![Buket yang sudah terangkai](docs/preview.png)
 
-Saat halaman dibuka, sekitar 320 ribu titik terbang dari kupu-kupu biru dan menyusun buket dari bawah ke atas. Setelah selesai, buketnya bisa diputar, di-zoom, dan difokuskan ke satu bunga, sementara kupu-kupu terbang mengikuti kursor.
+Saat halaman dibuka, ratusan ribu titik terbang dari kupu-kupu biru dan menyusun buket dari bawah ke atas. Setelah selesai, buketnya bisa diputar, di-zoom, dan difokuskan ke satu bunga, sementara kupu-kupu terbang mengikuti kursor.
+
+Slider di bagian atas layar berganti antar buket. Nama dan isinya muncul saat slider digeser, dan buket baru dirakit ulang begitu slider dilepas.
+
+| Buket | Isi | Titik |
+| --- | --- | --- |
+| Stargazer | Lily 'Stargazer' dan mawar dalam kertas pink | 317.581 |
+| Midnight Lily | Lily burgundy, kuncup, baby's breath, dan eukaliptus dalam kertas arang dengan pita plum | 185.442 |
+
+![Midnight Lily](docs/midnight-lily.png)
 
 Repositori ini berisi dua implementasi dari ide yang sama: situs interaktif (JavaScript dan WebGL2) dan skrip Python yang merender hasilnya menjadi video 15 detik.
 
@@ -18,6 +27,7 @@ Repositori ini berisi dua implementasi dari ide yang sama: situs interaktif (Jav
 | --- | --- | --- |
 | Memutar buket | Seret | Seret satu jari |
 | Zoom | Scroll | Cubit |
+| Ganti buket | Geser slider di atas, atau panah kiri dan kanan saat slider terfokus | Geser slider di atas |
 | Fokus ke satu bunga | Klik bunga | Ketuk bunga |
 | Kembali ke tampilan awal | Klik dua kali, klik area kosong saat sedang fokus, atau tombol Reset kamera | Tombol Reset kamera, atau ketuk area kosong saat sedang fokus |
 | Menggerakkan kupu-kupu | Gerakkan kursor | Geser jari |
@@ -30,7 +40,7 @@ Tiga kontrol di bagian bawah layar:
 
 ![Fokus ke lily](docs/zoom-lily.png)
 
-Mengetuk bunga membawa kamera ke bunga itu, memutarnya menghadap layar, dan menampilkan namanya: Lily 'Stargazer', Mawar pink debu, Mawar krem, atau Mawar mauve.
+Mengetuk bunga membawa kamera ke bunga itu, memutarnya menghadap layar, dan menampilkan namanya, misalnya Lily 'Stargazer', Mawar krem, Lily burgundy, atau Kuncup lily. Buket yang sedang tampil juga tersimpan di URL (`#stargazer`, `#midnight-lily`), jadi bisa dibagikan langsung.
 
 ## Menjalankan
 
@@ -50,16 +60,28 @@ Dibutuhkan browser dengan WebGL2 (Chrome, Edge, Firefox, atau Safari 15 ke atas)
 
 Semua bentuk dibuat dengan permukaan parametrik yang disampel menjadi titik. Tiap titik menyimpan posisi, normal, dan warna.
 
+Dua buket yang ada memakai pembangun bentuk yang sama, dengan palet dan tata letak yang berbeda.
+
+**Stargazer**
+
 - **Kertas pembungkus.** Kerucut dengan lipatan berbentuk gelombang segitiga (enam sisi), tepi atas bergerigi, pita putih di leher, dan simpul pita.
 - **Kubah bunga.** 48 bunga ditata dengan pola Fibonacci pada permukaan setengah bola. Setiap bunga keempat adalah lily, jadi ada 12 lily dan 36 mawar, dengan daun hijau di sela-selanya.
 - **Mawar.** 17 kelopak melengkung disusun dengan golden angle. Kelopak luar membuka dan melipat di ujungnya, kelopak dalam tetap rapat.
 - **Lily.** Enam kelopak yang naik lalu melengkung ke belakang, lengkap dengan bintik magenta, enam benang sari berkepala sari oranye, dan satu putik.
 
-Sekitar 324 ribu titik dibangkitkan dalam kurang lebih setengah detik di browser, dengan angka acak yang di-seed sehingga susunan bunganya selalu sama.
+**Midnight Lily**
+
+- **Lily burgundy.** Pembangun lily yang sama dengan palet anggur gelap, kelopak lebih sempit dan lebih terbuka. Delapan lily disebar pada kubah yang lebih sempit supaya semuanya menghadap ke atas dan depan.
+- **Kuncup.** Empat kuncup berbentuk gelendong dengan enam alur kelopak, hijau zaitun di pangkal dan merah anggur di ujung.
+- **Baby's breath.** Ranting yang bercabang dua kali dan berujung bunga putih kecil. Hanya tumbuh di celah antar lily supaya wajah bunganya tidak tertutup.
+- **Eukaliptus.** Batang melengkung dengan daun bulat berlapis lilin, berpasangan.
+- **Kertas arang.** Bukan hitam pekat, karena hitam akan lenyap di latar yang juga hitam. Pita satin plum dibuat lebih mengilap.
+
+Tiap buket dibangun dalam kurang dari setengah detik di browser, dengan angka acak yang di-seed per buket sehingga susunannya selalu sama, apa pun yang dibangun sebelumnya. Buket yang sudah dibangun disimpan, jadi kembali ke buket sebelumnya langsung tampil.
 
 ### Rendering
 
-- Semua titik dikirim ke GPU sekali (sekitar 23 MB) dan tidak diubah lagi tiap frame.
+- Semua titik sebuah buket dikirim ke GPU sekali (sekitar 24 MB untuk Stargazer) dan tidak diubah lagi tiap frame. Saat berganti buket, buffer buket sebelumnya dibebaskan.
 - Vertex shader mengerjakan animasi perakitan, pencahayaan dua sisi dengan sorotan, dan kilau acak pada permukaan. Waktu muncul tiap titik ditentukan oleh ketinggiannya, sehingga buket terbentuk dari bawah.
 - Penentuan titik mana yang terlihat memakai depth test GPU.
 - Canvas hanya selebar jumlah sel mosaik, lalu diperbesar dengan `image-rendering: pixelated`. Garis kisi tipis di atasnya adalah gradien CSS.
@@ -72,22 +94,30 @@ index.html            kerangka halaman
 css/style.css
 js/
   main.js             titik masuk dan frame loop
-  state.js            state bersama (ukuran sel, pointer, scene)
+  state.js            state bersama (ukuran sel, pointer, buket dan scene aktif)
   dom.js              referensi elemen
   config.js           konstanta dan palet warna
   math.js             helper vektor, warna, angka acak, matriks kamera
   camera.js           orbit, zoom, memilih dan memfokuskan bunga
   controls.js         pointer, wheel, pinch, tombol
+  gallery.js          slider buket, membangun dan menukar scene
   view.js             ukuran canvas
   renderer.js         shader dan draw call WebGL2
   butterfly.js        jalur intro, sprite, dan gerak kupu-kupu
+  bouquets/
+    index.js          daftar buket, urutannya adalah urutan slider
+    stargazer.js      tata letak, palet, dan framing satu buket
+    midnight-lily.js
   geometry/
     points.js         penyimpanan titik, sheet, tube, ellipsoid
     paper.js          kertas, pita, simpul
     lily.js
+    bud.js            kuncup lily
     rose.js
     leaf.js
-    scene.js          menyusun kubah bunga dan data animasi
+    gypsophila.js     baby's breath
+    eucalyptus.js
+    scene.js          mengubah satu buket menjadi buffer GPU beserta data animasinya
 docs/                 gambar untuk README
 bouquet.py            renderer video dengan Python
 ```
@@ -99,13 +129,22 @@ bouquet.py            renderer video dengan Python
 | `SPACING` | `js/config.js` | Jarak antar titik. Lebih kecil berarti lebih halus dan lebih berat. |
 | `DENSITY` | `js/config.js` | Kerapatan tambahan pada kelopak. |
 | `DOME_R` | `js/config.js` | Radius kubah bunga. |
-| Palet warna | `js/config.js` | Warna kertas, lily, mawar, dan daun. |
-| `nFl` dan `i % 4` | `js/geometry/scene.js` | Jumlah bunga, dan seberapa sering lily muncul. |
+| Palet Stargazer | `js/config.js` | Warna kertas, lily, mawar, dan daun. |
+| Palet Midnight Lily | `js/bouquets/midnight-lily.js` | Warna lily dan kertas buket itu. |
+| `nFl` dan `i % 4` | `js/bouquets/stargazer.js` | Jumlah bunga, dan seberapa sering lily muncul. |
+| `frame` | tiap file di `js/bouquets/` | Titik yang dilihat kamera dan ukuran dunia yang harus muat di layar. |
 | `BF_KEYS` | `js/butterfly.js` | Titik-titik jalur kupu-kupu saat intro. |
+
+## Menambah buket
+
+1. Buat file di `js/bouquets/` yang mengekspor `{ id, name, about, seed, frame, build }`. `build(P, flowers)` mengisi titik ke `P` dan mendaftarkan bunga yang bisa diketuk ke `flowers`.
+2. Tambahkan ke daftar `BOUQUETS` di `js/bouquets/index.js`.
+
+Slider menyesuaikan jumlah langkahnya sendiri, dan akan tersembunyi kalau hanya ada satu buket. `buildLily` dan `buildPaper` menerima palet dan bentuk sendiri, jadi buket baru tidak perlu menyalin pembangunnya.
 
 ## Renderer Python
 
-`bouquet.py` membangun buket yang sama dengan NumPy, menggambarnya dengan z-buffer perangkat lunak ke grid sel beresolusi rendah, dan mengirim frame ke ffmpeg. Hasilnya video 720 x 1280, 15 detik, 30 fps.
+`bouquet.py` membangun buket Stargazer dengan NumPy, menggambarnya dengan z-buffer perangkat lunak ke grid sel beresolusi rendah, dan mengirim frame ke ffmpeg. Hasilnya video 720 x 1280, 15 detik, 30 fps.
 
 Kebutuhan: `numpy`, `Pillow`, `opencv-python`, dan `ffmpeg` di PATH. Diuji dengan Python 3.13.
 
