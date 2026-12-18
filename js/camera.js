@@ -1,6 +1,7 @@
 /** Orbit camera: state, easing, flower picking and focus. */
 import { state } from './state.js';
 import { captionEl } from './dom.js';
+import { noteFor } from './personal.js';
 import { PERSP } from './config.js';
 import { TAU, clamp, madd, matVec, rotation, sub } from './math.js';
 
@@ -33,7 +34,9 @@ export function focusFlower(f) {
   cam.targetT = madd(f.c, f.d, 0.1 * f.size);
   cam.zoomT = clamp(0.62 * Math.min(state.W, state.H) / (2.2 * f.size) / state.S0, 1.6, 3.6);
   cam.easeUntil = performance.now() / 1000 + 1.6;
-  captionEl.textContent = f.name;
+  const note = noteFor(f.name);
+  captionEl.replaceChildren(Object.assign(document.createElement('b'), { textContent: f.name }),
+    ...(note ? [Object.assign(document.createElement('span'), { textContent: note })] : []));
   captionEl.classList.add('on');
 }
 

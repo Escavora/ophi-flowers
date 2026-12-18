@@ -13,19 +13,26 @@
   <canvas id="gl"></canvas>
   <div class="grid" id="grid"></div>
 </div>
-<div class="title"><b>Buket Bunga</b><span>bunga dari rumus, digambar titik demi titik</span></div>
+<div class="title"><b id="titleName">Buket Bunga</b><span id="titleSub">bunga dari rumus, digambar titik demi titik</span></div>
 <div id="nav" aria-live="polite" hidden>
   <div id="navText"><b id="navName"></b><span id="navAbout"></span></div>
   <div id="dots"></div>
 </div>
 <div id="caption"></div>
+<aside id="letter" aria-hidden="true" aria-label="Surat">
+  <div id="letterBody"></div>
+  <button id="letterClose" type="button">Tutup</button>
+</aside>
 <div id="hint">geser cepat ke kiri atau kanan untuk ganti buket &middot; seret untuk memutar &middot; cubit untuk zoom &middot; ketuk bunga untuk fokus</div>
 <div class="bar">
   <button id="replay" type="button">&#8635; Rakit ulang</button>
   <button id="auto" type="button" aria-pressed="true">Putar otomatis</button>
   <button id="reset" type="button">Reset kamera</button>
+  <button id="letterBtn" type="button" aria-pressed="false" hidden>Surat</button>
+  <button id="music" type="button" aria-pressed="false" hidden>Musik</button>
   <label>Piksel <input id="cell" type="range" min="2" max="8" step="1" value="4" autocomplete="off"></label>
 </div>
+<audio id="song" src="assets/lagu.mp3" loop preload="none"></audio>
 <div id="loading">Merangkai bunga&hellip;</div>
 <div id="nogl">Browser ini tidak mendukung WebGL2, jadi buketnya tidak bisa digambar.<br>Coba Chrome, Edge, Firefox, atau Safari terbaru.</div>
 

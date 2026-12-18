@@ -5,6 +5,7 @@ import { BOUQUETS } from './bouquets/index.js';
 import { buildScene } from './geometry/scene.js';
 import { snapHome } from './camera.js';
 import { resize } from './view.js';
+import { pageTitle } from './personal.js';
 
 const MAX_CACHED = 2;                           // a built bouquet is ~15-25 MB, so keep only the latest two
 const scenes = new Map();                       // id -> scene, oldest first
@@ -38,7 +39,7 @@ function show(i) {
   renderer.setScene(state.scene);
   snapHome(); resize();
   state.asmStart = performance.now() / 1000 + 0.3;
-  document.title = `Buket Bunga \u00b7 ${b.name}`;
+  document.title = pageTitle(b);
   history.replaceState(null, '', '#' + b.id);
   shown = i;
 }
