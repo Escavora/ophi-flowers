@@ -71,7 +71,7 @@ Tambahkan `?untuk=Nama` di alamat, misalnya `https://ophi-flowers.vercel.app/?un
 - Judul di kiri atas dan judul tab menjadi "Untuk Nama".
 - Beberapa detik setelah buket terangkai, muncul surat di sisi layar. Tombol Surat di bawah membukanya lagi, dan Esc menutupnya.
 - Mengetuk bunga menampilkan satu kalimat pendek di bawah namanya.
-- Tombol Musik muncul kalau ada file `assets/lagu.mp3`. Musik mulai pada ketukan pertama (browser tidak mengizinkan suara otomatis), berhenti saat tab disembunyikan, dan bisa dimatikan dengan tombolnya.
+- Tombol Musik muncul kalau ada file `assets/lagu.mp3` (sekarang berisi Gymnopédie No. 1 karya Satie, lagu pelan yang diputar berulang). Musik mulai pada ketukan pertama (browser tidak mengizinkan suara otomatis), berhenti saat tab disembunyikan, dan bisa dimatikan dengan tombolnya.
 
 Isi surat dan kalimat tiap bunga ada di `js/messages.js`; `{nama}` diganti dengan nama dari alamat. Namanya hanya ditampilkan sebagai teks, jadi tidak perlu diubah di kode.
 
@@ -225,3 +225,5 @@ Situs ini statis dan tidak punya build step.
 ## Kredit
 
 Gaya visual terinspirasi dari video generative art karya halilcolak.dev. Seluruh kode di repositori ini ditulis ulang dari awal.
+
+Musik latar pada versi personal: Gymnopédie No. 1 karya Erik Satie, rekaman piano oleh Robin Alciatore dari [Musopen](https://musopen.org), berstatus domain publik, lewat [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg). Dikonversi ke MP3 dan diberi fade di awal dan akhir supaya putarannya mulus.
