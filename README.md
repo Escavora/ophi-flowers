@@ -10,7 +10,7 @@ Buket bunga interaktif yang seluruhnya dihitung dari rumus. Tidak ada model 3D, 
 
 Saat halaman dibuka, ratusan ribu titik terbang dari kupu-kupu biru dan menyusun buket dari bawah ke atas. Setelah selesai, buketnya bisa diputar, di-zoom, dan difokuskan ke satu bunga, sementara kupu-kupu terbang mengikuti kursor.
 
-Slider di bagian atas layar berganti antar buket. Nama dan isinya muncul saat slider digeser, dan buket baru dirakit ulang begitu slider dilepas.
+Geser cepat ke kiri atau kanan untuk berganti buket. Nama dan isinya muncul di bagian atas layar, dan buket baru langsung dirakit ulang.
 
 | Buket | Isi | Titik |
 | --- | --- | --- |
@@ -25,12 +25,14 @@ Repositori ini berisi dua implementasi dari ide yang sama: situs interaktif (Jav
 
 | Aksi | Desktop | Layar sentuh |
 | --- | --- | --- |
-| Memutar buket | Seret | Seret satu jari |
+| Memutar buket | Seret (pelan) | Seret satu jari (pelan) |
 | Zoom | Scroll | Cubit |
-| Ganti buket | Geser slider di atas, atau panah kiri dan kanan saat slider terfokus | Geser slider di atas |
+| Ganti buket | Geser cepat ke kiri atau kanan, geser dua jari ke samping di trackpad, panah kiri dan kanan, atau klik titik di atas | Geser cepat ke kiri atau kanan, atau ketuk titik di atas |
 | Fokus ke satu bunga | Klik bunga | Ketuk bunga |
 | Kembali ke tampilan awal | Klik dua kali, klik area kosong saat sedang fokus, atau tombol Reset kamera | Tombol Reset kamera, atau ketuk area kosong saat sedang fokus |
 | Menggerakkan kupu-kupu | Gerakkan kursor | Geser jari |
+
+Geseran yang cepat (di bawah 0,3 detik dan dominan horizontal) dianggap pergantian buket, sedangkan seretan yang lebih lambat memutar buket. Buket berganti secara berputar: setelah yang terakhir kembali ke yang pertama.
 
 Tiga kontrol di bagian bawah layar:
 
@@ -77,7 +79,7 @@ Dua buket yang ada memakai pembangun bentuk yang sama, dengan palet dan tata let
 - **Eukaliptus.** Batang melengkung dengan daun bulat berlapis lilin, berpasangan.
 - **Kertas arang.** Bukan hitam pekat, karena hitam akan lenyap di latar yang juga hitam. Pita satin plum dibuat lebih mengilap.
 
-Tiap buket dibangun dalam kurang dari setengah detik di browser, dengan angka acak yang di-seed per buket sehingga susunannya selalu sama, apa pun yang dibangun sebelumnya. Buket yang sudah dibangun disimpan, jadi kembali ke buket sebelumnya langsung tampil.
+Tiap buket dibangun dalam kurang dari setengah detik di browser, dengan angka acak yang di-seed per buket sehingga susunannya selalu sama, apa pun yang dibangun sebelumnya. Dua buket terakhir disimpan, jadi kembali ke buket sebelumnya langsung tampil.
 
 ### Rendering
 
@@ -100,12 +102,12 @@ js/
   math.js             helper vektor, warna, angka acak, matriks kamera
   camera.js           orbit, zoom, memilih dan memfokuskan bunga
   controls.js         pointer, wheel, pinch, tombol
-  gallery.js          slider buket, membangun dan menukar scene
+  gallery.js          ganti buket: label nama, titik navigasi, membangun dan menukar scene
   view.js             ukuran canvas
   renderer.js         shader dan draw call WebGL2
   butterfly.js        jalur intro, sprite, dan gerak kupu-kupu
   bouquets/
-    index.js          daftar buket, urutannya adalah urutan slider
+    index.js          daftar buket, urutannya adalah urutan geser
     stargazer.js      tata letak, palet, dan framing satu buket
     midnight-lily.js
   geometry/
@@ -140,7 +142,7 @@ bouquet.py            renderer video dengan Python
 1. Buat file di `js/bouquets/` yang mengekspor `{ id, name, about, seed, frame, build }`. `build(P, flowers)` mengisi titik ke `P` dan mendaftarkan bunga yang bisa diketuk ke `flowers`.
 2. Tambahkan ke daftar `BOUQUETS` di `js/bouquets/index.js`.
 
-Slider menyesuaikan jumlah langkahnya sendiri, dan akan tersembunyi kalau hanya ada satu buket. `buildLily` dan `buildPaper` menerima palet dan bentuk sendiri, jadi buket baru tidak perlu menyalin pembangunnya.
+Titik navigasi menyesuaikan jumlahnya sendiri dan tersembunyi kalau hanya ada satu buket. Hanya dua buket terakhir yang disimpan di memori, supaya aman di HP. `buildLily` dan `buildPaper` menerima palet dan bentuk sendiri, jadi buket baru tidak perlu menyalin pembangunnya.
 
 ## Renderer Python
 
