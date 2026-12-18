@@ -1,6 +1,10 @@
+<div align="center">
+
 # Buket Bunga
 
 Buket bunga interaktif yang seluruhnya dihitung dari rumus. Tidak ada model 3D, tekstur, atau library: lily, mawar, kertas pembungkus, dan seekor kupu-kupu dibangkitkan sebagai awan titik, lalu digambar dengan WebGL2 sebagai mosaik piksel.
+
+</div>
 
 ![Buket yang sudah terangkai](docs/preview.png)
 
