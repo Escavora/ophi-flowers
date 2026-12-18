@@ -1,6 +1,7 @@
 /** The bouquets the slider steps through, in order. */
 import stargazer from './stargazer.js';
 import plumMeadow from './plum-meadow.js';
+import blushRuffle from './blush-ruffle.js';
 import midnightLily from './midnight-lily.js';
 
-export const BOUQUETS = [stargazer, plumMeadow, midnightLily];
+export const BOUQUETS = [stargazer, plumMeadow, blushRuffle, midnightLily];
