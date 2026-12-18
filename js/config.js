@@ -15,6 +15,17 @@ export const ROSES = [
   { name: 'Mawar krem',      pal: [hex('#8a7a52'), hex('#dfcda4')] },
   { name: 'Mawar mauve',     pal: [hex('#6b2038'), hex('#c26a78')] },
 ];
+/** Palette + shape knobs the lily builder reads. Other bouquets pass their own. */
+export const LILY_PAL = {
+  pink: LILY_PINK, deep: LILY_DEEP, pale: LILY_PALE, spot: LILY_SPOT, star: LILY_STAR, throat: LILY_THROAT,
+  filament: FILAMENT, anther: ANTHER, antherDk: ANTHER_DK, stigma: STIGMA,
+};
+export const LILY_SHAPE = { wOuter: 0.24, wInner: 0.30, rise: 26, recurve: 94, spots: 0.20 };
+/** Wrapping paper: colours and fold geometry. */
+export const PAPER_STYLE = {
+  dark: PAPER_DARK, light: PAPER_LIGHT, ribbon: RIBBON, ribbonGloss: 0.35, paperGloss: 0.25,
+  corners: 6, turn: 0.15, amp: 0.11,
+};
 export const LEAF_DK = hex('#234d2c'), LEAF_LT = hex('#5a9448');
 
 // camera / lighting

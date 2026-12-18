@@ -2,6 +2,7 @@
 import { state } from './state.js';
 import { $, canvas, loadingEl, noglEl } from './dom.js';
 import { clamp } from './math.js';
+import { BOUQUETS } from './bouquets/index.js';
 import { buildScene } from './geometry/scene.js';
 import { Butterfly } from './butterfly.js';
 import { createRenderer } from './renderer.js';
@@ -32,7 +33,7 @@ function start() {
     }
     $('cell').value = state.cell;                  // browsers may restore a stale slider value on reload
     resize();
-    state.scene = buildScene();
+    state.scene = buildScene(BOUQUETS[0]);
     state.butterfly = new Butterfly();
     renderer.upload(state.scene, state.butterfly);
     initControls();
