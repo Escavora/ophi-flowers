@@ -3,8 +3,8 @@
 export const LETTER = {
   title: 'Untuk {nama}',
   paragraphs: [
-    'Ini hadiah kecil dariku: enam buket yang kubuat sendiri dengan kode.',
-    'Geser ke kiri atau kanan untuk melihat keenamnya, dan ketuk bunga untuk melihatnya lebih dekat.',
+    'Ini buat kamu.',
+    'Ada enam buket. Geser ke kiri atau kanan buat lihat semuanya, terus ketuk bunganya kalau mau lihat dari dekat.',
     'Semoga harimu happy terus yaa.',
   ],
   sign: 'dari Alipp',
