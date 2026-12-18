@@ -20,6 +20,20 @@ canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; image-
 .title { position: fixed; left: 20px; top: 16px; pointer-events: none; text-shadow: 0 1px 8px #000; }
 .title b { display: block; font-size: 17px; letter-spacing: .02em; font-weight: 600; }
 .title span { opacity: .6; font-size: 12.5px; }
+#pick {
+  position: fixed; left: 50%; top: 14px; transform: translateX(-50%); width: min(340px, 92vw);
+  padding: 10px 16px 12px; border-radius: 18px; text-align: center; transition: opacity .25s;
+  background: rgba(20,10,14,.62); border: 1px solid rgba(255,190,210,.22); backdrop-filter: blur(10px);
+}
+#pick[hidden] { display: none; }
+#pick.busy { opacity: .55; }
+#pickText { display: block; }
+#pickText.swap { animation: nameIn .3s ease-out; }
+#pickName { display: block; font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+#pickAbout { display: block; font-size: 12px; opacity: .62; min-height: 1.45em; }
+#bouquet { width: 100%; margin: 8px 0 0; accent-color: #ff7eb0; cursor: pointer; }
+@keyframes nameIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) { #pick { top: 68px; } }
 #caption {
   position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%);
   padding: 6px 14px; border-radius: 999px; background: rgba(20,10,14,.62);

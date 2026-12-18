@@ -30,5 +30,4 @@ export const LEAF_DK = hex('#234d2c'), LEAF_LT = hex('#5a9448');
 
 // camera / lighting
 export const PERSP = 16;                      // perspective distance
-export const HOME_TARGET = [0, -0.8, 0];      // where the camera looks by default
 export const LIGHT = norm([-0.35, 0.55, 0.76]);   // light direction in camera space

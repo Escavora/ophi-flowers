@@ -40,5 +40,6 @@ export default {
   name: 'Stargazer',
   about: "Lily 'Stargazer' dan mawar",
   seed: 7,
+  frame: { target: [0, 0.3, 0], w: 6.4, h: 10.3 },   // where the camera looks, and the world size that must fit the screen
   build,
 };

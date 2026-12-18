@@ -12,5 +12,6 @@ export function resize() {
   canvas.style.width = w; canvas.style.height = h;
   gridEl.style.width = w; gridEl.style.height = h;
   document.documentElement.style.setProperty('--cell', cell + 'px');
-  state.S0 = Math.min(state.W / 6.4, state.H / 9.6);       // fit the bouquet in width and height
+  const { w: fw, h: fh } = state.bouquet.frame;
+  state.S0 = Math.min(state.W / fw, state.H / fh);           // fit the bouquet in width and height
 }
