@@ -1,13 +1,15 @@
 /** Orbit camera: state, easing, flower picking and focus. */
 import { state } from './state.js';
 import { captionEl } from './dom.js';
-import { HOME_TARGET, PERSP } from './config.js';
+import { PERSP } from './config.js';
 import { TAU, clamp, madd, matVec, rotation, sub } from './math.js';
 
+const HOME_PITCH = 0.24;
+
 export const cam = {
-  yaw: 0, pitch: 0.24,
+  yaw: 0, pitch: HOME_PITCH,
   zoom: 1, zoomT: 1,                       // current / wanted zoom
-  target: HOME_TARGET.slice(), targetT: HOME_TARGET.slice(),
+  target: [0, 0, 0], targetT: [0, 0, 0],      // set from the bouquet's frame by snapHome()
   vYaw: 0,                                 // spin left over after a drag
   focus: null,                             // flower the camera is flying to
   easeUntil: 0,                            // seconds; until then the camera swings round to face `focus`
@@ -35,9 +37,18 @@ export function focusFlower(f) {
   captionEl.classList.add('on');
 }
 
+const home = () => state.bouquet.frame.target.slice();
+
 export function resetCamera() {
-  cam.focus = null; cam.zoomT = 1; cam.targetT = HOME_TARGET.slice(); cam.easeUntil = 0;
+  cam.focus = null; cam.zoomT = 1; cam.targetT = home(); cam.easeUntil = 0;
   captionEl.classList.remove('on');
+}
+
+/** Jump straight to the home view of the bouquet on screen (no easing), e.g. after switching bouquets.
+ *  The spin (yaw) carries over; the tilt does not, so a bouquet never appears from straight above after a flower focus. */
+export function snapHome() {
+  resetCamera();
+  cam.zoom = 1; cam.target = home(); cam.pitch = HOME_PITCH;
 }
 
 /** Advance the camera by dt seconds. Returns the rotation matrix R and the scale S (cells per world unit). */

@@ -7,7 +7,8 @@ export const state = {
   dragging: false,
   lastInteract: -10,  // seconds, last pointer/keyboard interaction
   asmStart: 0,        // seconds, when the assembly animation (re)started
-  scene: null,        // result of buildScene()
+  bouquet: null,      // the preset on screen (name, frame, ...)
+  scene: null,        // result of buildScene() for that preset
   butterfly: null,    // Butterfly instance
   ptr: { x: 0, y: 0, inside: false, moved: -10 },   // pointer position, the butterfly chases it
 };

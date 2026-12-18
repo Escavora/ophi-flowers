@@ -2,11 +2,10 @@
 import { state } from './state.js';
 import { $, canvas, loadingEl, noglEl } from './dom.js';
 import { clamp } from './math.js';
-import { buildScene } from './geometry/scene.js';
+import { initGallery } from './gallery.js';
 import { Butterfly } from './butterfly.js';
 import { createRenderer } from './renderer.js';
 import { cam, updateCamera } from './camera.js';
-import { resize } from './view.js';
 import { initControls } from './controls.js';
 
 let renderer = null;
@@ -31,10 +30,9 @@ function start() {
       return;
     }
     $('cell').value = state.cell;                  // browsers may restore a stale slider value on reload
-    resize();
-    state.scene = buildScene();
     state.butterfly = new Butterfly();
-    renderer.upload(state.scene, state.butterfly);
+    renderer.init(state.butterfly);
+    initGallery(renderer);                         // builds and uploads the first bouquet, then wires the slider
     initControls();
   } catch (err) {
     console.error(err);

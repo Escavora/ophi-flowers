@@ -21,7 +21,9 @@ export function mulberry32(a) {                       // deterministic random nu
   return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
     t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 }
-export const rand = mulberry32(7);
+let stream = mulberry32(7);
+export const rand = () => stream();
+export const reseed = seed => { stream = mulberry32(seed); };   // every bouquet starts from its own seed
 export const rrange = (a, b) => a + (b - a) * rand();
 export const randn = () => { let u = 0; while (!u) u = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * rand()); };
 export const hash2 = (a, b) => { const x = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return x - Math.floor(x); };

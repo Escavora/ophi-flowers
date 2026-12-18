@@ -79,23 +79,29 @@ export function createRenderer(canvas) {
   }
   const progB = makeProgram(VS_BOUQUET, FS), progF = makeProgram(VS_BUTTERFLY, FS);
   const maxPoint = gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1];
-  let vaoB, vaoF, bufF;
+  let vaoB = null, bufB = null, vaoF, bufF;
 
   return {
-    /** Send the bouquet points and allocate the (per-frame) butterfly buffer. */
-    upload(scene, butterfly) {
-      vaoB = gl.createVertexArray(); gl.bindVertexArray(vaoB);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, scene.buf, gl.STATIC_DRAW);
-      const stride = scene.STRIDE * 4;                  // [location, floats, offset in floats]
-      for (const [loc, n, off] of [[0, 3, 0], [1, 3, 3], [2, 3, 6], [3, 2, 9], [4, 3, 11], [5, 3, 14], [6, 2, 17]]) {
-        gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, stride, off * 4);
-      }
+    /** Allocate the (per-frame) butterfly buffer. Call once. */
+    init(butterfly) {
       vaoF = gl.createVertexArray(); gl.bindVertexArray(vaoF);
       bufF = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bufF);
       gl.bufferData(gl.ARRAY_BUFFER, butterfly.data.byteLength, gl.DYNAMIC_DRAW);
       gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
       gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+      gl.bindVertexArray(null);
+    },
+
+    /** Send a bouquet's points to the GPU, freeing the previous bouquet's buffers. */
+    setScene(scene) {
+      if (vaoB) { gl.deleteVertexArray(vaoB); gl.deleteBuffer(bufB); }
+      vaoB = gl.createVertexArray(); gl.bindVertexArray(vaoB);
+      bufB = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bufB);
+      gl.bufferData(gl.ARRAY_BUFFER, scene.buf, gl.STATIC_DRAW);
+      const stride = scene.STRIDE * 4;                  // [location, floats, offset in floats]
+      for (const [loc, n, off] of [[0, 3, 0], [1, 3, 3], [2, 3, 6], [3, 2, 9], [4, 3, 11], [5, 3, 14], [6, 2, 17]]) {
+        gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, stride, off * 4);
+      }
       gl.bindVertexArray(null);
     },
 
