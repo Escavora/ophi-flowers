@@ -8,6 +8,8 @@ Buket bunga interaktif yang seluruhnya dihitung dari rumus. Tidak ada model 3D, 
 
 ![Buket yang sudah terangkai](docs/preview.png)
 
+Demo langsung: [ophi-flowers.vercel.app](https://ophi-flowers.vercel.app)
+
 Saat halaman dibuka, ratusan ribu titik terbang dari kupu-kupu biru dan menyusun buket dari bawah ke atas. Setelah selesai, buketnya bisa diputar, di-zoom, dan difokuskan ke satu bunga, sementara kupu-kupu terbang mengikuti kursor.
 
 Geser cepat ke kiri atau kanan untuk berganti buket. Nama dan isinya muncul di bagian atas layar, dan buket baru langsung dirakit ulang.
