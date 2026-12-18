@@ -64,6 +64,19 @@ Tiga kontrol di bagian bawah layar:
 
 Mengetuk bunga membawa kamera ke bunga itu, memutarnya menghadap layar, dan menampilkan namanya, misalnya Lily 'Stargazer', Mawar krem, Lily burgundy, atau Kuncup lily. Buket yang sedang tampil juga tersimpan di URL (`#stargazer`, `#plum-meadow`, `#golden-hour`, dan seterusnya), jadi bisa dibagikan langsung.
 
+## Versi personal
+
+Tambahkan `?untuk=Nama` di alamat, misalnya `https://ophi-flowers.vercel.app/?untuk=Nama`, dan situs berubah menjadi hadiah untuk satu orang. Tanpa parameter itu, situsnya tetap galeri biasa.
+
+- Judul di kiri atas dan judul tab menjadi "Untuk Nama".
+- Beberapa detik setelah buket terangkai, muncul surat di sisi layar. Tombol Surat di bawah membukanya lagi, dan Esc menutupnya.
+- Mengetuk bunga menampilkan satu kalimat pendek di bawah namanya.
+- Tombol Musik muncul kalau ada file `assets/lagu.mp3`. Musik mulai pada ketukan pertama (browser tidak mengizinkan suara otomatis), berhenti saat tab disembunyikan, dan bisa dimatikan dengan tombolnya.
+
+Isi surat dan kalimat tiap bunga ada di `js/messages.js`; `{nama}` diganti dengan nama dari alamat. Namanya hanya ditampilkan sebagai teks, jadi tidak perlu diubah di kode.
+
+Semua isi di repositori ini terlihat publik, termasuk surat dan file lagunya. Untuk pesan yang benar-benar pribadi, jadikan repositori privat atau pasang kata sandi di Vercel.
+
 ## Menjalankan
 
 Kodenya memakai ES modules, sehingga halaman harus dilayani lewat server statis. Membuka `index.html` langsung dengan double-click tidak akan jalan karena browser memblokir modul dari `file://`.
@@ -131,6 +144,8 @@ js/
   math.js             helper vektor, warna, angka acak, matriks kamera
   camera.js           orbit, zoom, memilih dan memfokuskan bunga
   controls.js         pointer, wheel, pinch, tombol
+  personal.js         mode ?untuk=: judul, surat, catatan bunga, musik
+  messages.js         isi surat dan kalimat tiap bunga
   gallery.js          ganti buket: label nama, titik navigasi, membangun dan menukar scene
   view.js             ukuran canvas
   renderer.js         shader dan draw call WebGL2
