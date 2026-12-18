@@ -1,7 +1,7 @@
 /** Tulip: six tepals folded into an egg-shaped cup, with a stem. */
 import { DENSITY, SPACING } from '../config.js';
 import { addSheet, addTube } from './points.js';
-import { TAU, add, flowerFrame, hex, mixc, mul, scale3, smooth } from '../math.js';
+import { TAU, add, clamp, flowerFrame, hex, mixc, mul, scale3, smooth } from '../math.js';
 
 const GREEN = hex('#4c7a3a'), STEM = hex('#3d6a30');
 
@@ -14,7 +14,8 @@ export function buildTulip(P, origin, axis, spin, size, o) {
     const G = new Float64Array(ns * nu * 3), C = new Float32Array(ns * nu * 3);
     for (let i = 0; i < ns; i++) {
       const s = i / (ns - 1), body = Math.pow(Math.sin(Math.PI * (0.18 + 0.72 * s)), 0.8);
-      const rho = R * (0.62 + 0.55 * body) * (inner ? 0.9 : 1) + size * open * smooth(0.65, 1, s) * (inner ? 0.7 : 1);
+      const shut = clamp(1 - open * 2.5, 0, 1) * smooth(0.7, 1, s) * 0.9;                                   // tips lean in and close the cup
+      const rho = R * (0.3 + 0.7 * body) * (inner ? 0.9 : 1) * (1 - shut) + size * open * smooth(0.65, 1, s) * (inner ? 0.7 : 1);
       const half = (TAU / 12) * (1.12 - 0.95 * smooth(0.72, 1, s) * (inner ? 0.9 : 1));                       // pointed tip
       for (let j = 0; j < nu; j++) {
         const u = -1 + 2 * j / (nu - 1), th = th0 + u * half;
