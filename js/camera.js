@@ -4,8 +4,10 @@ import { captionEl } from './dom.js';
 import { PERSP } from './config.js';
 import { TAU, clamp, madd, matVec, rotation, sub } from './math.js';
 
+const HOME_PITCH = 0.24;
+
 export const cam = {
-  yaw: 0, pitch: 0.24,
+  yaw: 0, pitch: HOME_PITCH,
   zoom: 1, zoomT: 1,                       // current / wanted zoom
   target: [0, 0, 0], targetT: [0, 0, 0],      // set from the bouquet's frame by snapHome()
   vYaw: 0,                                 // spin left over after a drag
@@ -42,10 +44,11 @@ export function resetCamera() {
   captionEl.classList.remove('on');
 }
 
-/** Jump straight to the home view of the bouquet on screen (no easing), e.g. after switching bouquets. */
+/** Jump straight to the home view of the bouquet on screen (no easing), e.g. after switching bouquets.
+ *  The spin (yaw) carries over; the tilt does not, so a bouquet never appears from straight above after a flower focus. */
 export function snapHome() {
   resetCamera();
-  cam.zoom = 1; cam.target = home();
+  cam.zoom = 1; cam.target = home(); cam.pitch = HOME_PITCH;
 }
 
 /** Advance the camera by dt seconds. Returns the rotation matrix R and the scale S (cells per world unit). */
